@@ -16,7 +16,9 @@ class Setting
 
     public function __construct()
     {
-        $this->cache = Cache::store('redis');
+        $this->cache = app()->environment('testing')
+            ? Cache::store(config('cache.default'))
+            : Cache::store('redis');
     }
 
     /**
